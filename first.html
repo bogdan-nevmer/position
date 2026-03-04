@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Позиционирование CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 200vh;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .parent {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background: #3498db;
+            margin: 20px 0;
+        }
+
+        .box {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #e74c3c;
+            top: 0;
+            left: 0;
+        }
+
+        .fixed {
+            position: fixed;
+            width: 120px;
+            height: 60px;
+            background: #27ae60;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .relative {
+            position: relative;
+            top: 30px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: #f39c12;
+            margin: 20px 0;
+        }
+
+        .center {
+            position: fixed;
+            width: 200px;
+            height: 100px;
+            background: #9b59b6;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50px;
+        }
+
+        .back {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #95a5a6;
+            top: 50px;
+            left: 50px;
+        }
+
+        .front {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #e67e22;
+            top: 50px;
+            left: 50px;
+            z-index: 10;
+        }
+
+        .relative-parent {
+            position: relative;
+            width: 500px;
+            height: 300px;
+            background: #34495e;
+            margin: 20px 0;
+        }
+
+        .absolute-child1 {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: #1abc9c;
+            top: 10px;
+            left: 10px;
+        }
+
+        .absolute-child2 {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: #f1c40f;
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .move {
+            width: 120px;
+            height: 120px;
+            background: #e74c3c;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            display: inline-block;
+        }
+
+        .move:hover {
+            transform: translate(40px, 30px);
+        }
+
+        .overlay {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.7);
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: none;
+        }
+
+        .nested-parent {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: #2c3e50;
+            margin: 20px 0;
+        }
+
+        .nested-child {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            top: 10%;
+            left: 10%;
+        }
+
+        @media (max-width: 600px) {
+            .box {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Позиционирование</h1>
+
+        <div class="parent">
+            <div class="box"></div>
+        </div>
+
+        <div class="fixed"></div>
+
+        <div class="relative"></div>
+
+        <div class="center"></div>
+
+        <div class="z-index-container">
+            <div class="back"></div>
+            <div class="front"></div>
+        </div>
+
+        <div class="relative-parent">
+            <div class="absolute-child1"></div>
+            <div class="absolute-child2"></div>
+        </div>
+
+        <div class="move"></div>
+
+        <div class="overlay"></div>
+
+        <div class="nested-parent">
+            <div class="nested-child"></div>
+        </div>
+    </div>
+</body>
+</html>
